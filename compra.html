@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compra combinada Yago & Sofía · Bonpreu · 2026</title>
+<style>
+  :root {
+    --bg: #FAF7F2;
+    --surface: #FFFFFF;
+    --surface-soft: #F4ECD8;
+    --text: #1A1A1A;
+    --text-2: #555555;
+    --text-3: #8A8A8A;
+    --border: #E5DFD0;
+    --border-strong: #C9C0AC;
+    --accent: #2D5A2D;
+    --accent-soft: #E8F0E5;
+    --accent-2: #6B4F8E;
+    --accent-2-soft: #EFE8F4;
+    --warn: #8B5A2B;
+    --danger: #8B3A3A;
+    --fs-base: 15px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: var(--fs-base); }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    font-feature-settings: "tnum" 1;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 800px; margin: 0 auto; padding: 48px 32px 80px; }
+  header.hero {
+    border-bottom: 2px solid var(--text);
+    padding-bottom: 24px;
+    margin-bottom: 28px;
+  }
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 0.75rem;
+    color: var(--text-3);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-size: 2.3rem;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  .subtitle { font-size: 1rem; color: var(--text-2); max-width: 620px; }
+  /* CONTROLS */
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 20px 0 8px;
+    padding: 16px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    flex-wrap: wrap;
+  }
+  .progress-info { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 220px; }
+  .progress-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--text-3);
+    font-weight: 600;
+  }
+  .progress-text { font-size: 1rem; font-weight: 700; }
+  .progress-text .fraction { color: var(--accent); }
+  .progress-bar {
+    width: 100%;
+    height: 6px;
+    background: var(--surface-soft);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 6px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    transition: width 0.25s ease;
+  }
+  .btn-reset {
+    background: transparent;
+    border: 1px solid var(--border-strong);
+    color: var(--text-2);
+    padding: 8px 14px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: inherit;
+  }
+  .btn-reset:hover {
+    background: var(--surface-soft);
+    color: var(--danger);
+    border-color: var(--danger);
+  }
+  .btn-reset:active { transform: scale(0.98); }
+  /* SUMMARY */
+  .summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin: 16px 0 32px;
+  }
+  .summary-cell { background: var(--surface); padding: 16px 18px; }
+  .summary-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--text-3);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .summary-value { font-size: 1.4rem; font-weight: 700; }
+  .summary-unit { font-size: 0.82rem; color: var(--text-2); font-weight: 500; margin-left: 2px; }
+  /* SECTIONS */
+  section { margin-bottom: 28px; page-break-inside: avoid; break-inside: avoid; }
+  h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  h2 .count {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--text-3);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  /* TABLES */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  th, td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+    transition: opacity 0.18s, color 0.18s;
+  }
+  th {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-3);
+    font-weight: 600;
+    background: var(--surface-soft);
+    border-bottom: 1px solid var(--border-strong);
+  }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.check { width: 36px; text-align: center; }
+  .item-check {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: var(--accent);
+    margin: 0;
+  }
+  tr.checked td:not(.check) {
+    opacity: 0.4;
+    text-decoration: line-through;
+    text-decoration-thickness: 1px;
+    color: var(--text-3);
+  }
+  tr.checked td.num { text-decoration: line-through; }
+  tr:hover:not(.subtotal) { background: var(--surface-soft); }
+  tr.checked:hover { background: transparent; }
+  tr.subtotal td {
+    font-weight: 700;
+    background: var(--accent-soft);
+    border-top: 1px solid var(--border-strong);
+    color: var(--text);
+  }
+  tr.subtotal:hover { background: var(--accent-soft); }
+  /* TAGS */
+  .tag-online {
+    display: inline-block;
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 3px;
+    background: var(--accent-2-soft);
+    color: var(--accent-2);
+    margin-left: 6px;
+  }
+  .tag-yago {
+    display: inline-block;
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 3px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    margin-left: 6px;
+  }
+  /* INFO BOX */
+  .info-box {
+    background: var(--surface-soft);
+    border-left: 3px solid var(--accent);
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    font-size: 0.9rem;
+  }
+  .info-box strong { color: var(--text); }
+  /* TIPS */
+  .tip-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 600px) { .tip-grid { grid-template-columns: 1fr; } }
+  .tip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 12px 14px;
+  }
+  .tip-title { font-weight: 700; font-size: 0.88rem; margin-bottom: 4px; color: var(--accent); }
+  .tip-body { font-size: 0.84rem; color: var(--text-2); line-height: 1.5; }
+  footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-size: 0.78rem;
+    color: var(--text-3);
+    display: flex;
+    justify-content: space-between;
+  }
+  @page { size: A4; margin: 14mm; }
+  @media print {
+    body { background: white; font-size: 10.5pt; }
+    .container { padding: 0; max-width: 100%; }
+    table, section, .tip-grid { page-break-inside: avoid; break-inside: avoid; }
+    .controls, .btn-reset { display: none; }
+    .item-check { accent-color: black; }
+    tr.checked td:not(.check) { text-decoration: line-through; opacity: 0.5; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header class="hero">
+  <div class="eyebrow">Compra combinada · Bonpreu · Mayo 2026</div>
+  <h1>Lista de la compra</h1>
+  <p class="subtitle">Para Yago + Sofía, 7 días. Precios reales Bonpreu Esclat. Items con etiqueta <span class="tag-online">Online</span> se compran fuera (MyProtein/Prozis). Items con <span class="tag-yago">Solo Yago</span> son los que Sofía no come.</p>
+</header>
+
+<div class="controls">
+  <div class="progress-info">
+    <span class="progress-label">Progreso compra</span>
+    <span class="progress-text"><span id="counter" class="fraction">0 / 0</span> productos</span>
+    <div class="progress-bar"><div id="progress-fill" class="progress-fill" style="width:0%"></div></div>
+  </div>
+  <button id="reset-btn" class="btn-reset" type="button">Reiniciar lista</button>
+</div>
+
+<div class="summary">
+  <div class="summary-cell">
+    <div class="summary-label">Total semanal (2 pers.)</div>
+    <div class="summary-value">~111<span class="summary-unit"> €</span></div>
+  </div>
+  <div class="summary-cell">
+    <div class="summary-label">A medias / persona</div>
+    <div class="summary-value">~55,50<span class="summary-unit"> €</span></div>
+  </div>
+  <div class="summary-cell">
+    <div class="summary-label">Por persona y día</div>
+    <div class="summary-value">~7,90<span class="summary-unit"> €</span></div>
+  </div>
+</div>
+
+<div class="info-box">
+  <strong>Cómo funciona:</strong> marca cada producto con la casilla cuando lo metas en el carro. La lista recuerda lo marcado aunque cierres el navegador. <strong>"Reiniciar lista"</strong> deja todo desmarcado para la siguiente semana.
+</div>
+
+<!-- PROTEÍNA ANIMAL -->
+<section>
+  <h2>Proteína animal <span class="count">5 productos · 46,13 €</span></h2>
+  <table>
+    <thead>
+      <tr>
+        <th class="check"></th>
+        <th>Producto</th>
+        <th class="num">Cantidad</th>
+        <th>Uso</th>
+        <th class="num">€</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="check"><input type="checkbox" class="item-check" id="p1"></td><td>Pollo entero BONPREU</td><td class="num">2 ud × 1,8 kg</td><td>Comidas M y D · cenas CL</td><td class="num">12,60</td></tr>
+      <tr><td class="check"><input type="checkbox" class="item-check" id="p2"></td><td>Lomo cerdo BONPREU (tros al buit)</td><td class="num">1 kg</td><td>Comida X, cena CX</td><td class="num">7,49</td></tr>
+      <tr><td class="check"><input type="checkbox" class="item-check" id="p3"></td><td>Carne picada vedella BONPREU</td><td class="num">800 g + 250 g</td><td>Boloñesa, hamburguesa, wok, albóndigas</td><td class="num">15,90</td></tr>
+      <tr><td class="check"><input type="checkbox" class="item-check" id="p4"></td><td>Pavo lonchas EL POZO Family</td><td class="num">400 g (2×200 g)</td><td>Sándwich plancha, meriendas</td><td class="num">3,99</td></tr>
+      <tr><td class="check"><input type="checkbox" class="item-check" id="p5"></td><td>Jamón york BONPREU</td><td class="num">3 × 200 g</td><td>Tostadas, tortilla, cenas CM y CD</td><td class="num">6,15</td></tr>
+      <tr class="subtotal"><td colspan="4">Subtotal proteína animal</td><td class="num">46,13 €</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- HUEVOS Y LÁCTEOS -->
+<section>
+  <h2>Huevos y lácteos <span class="count">4 productos · 30,80 €</span></h2>
+  <table>
+    <thead>
+      <tr>
+        <th class="check"></th>
+        <th>Producto</th>
+        <th class="num">Cantidad</th>
+        <th>Uso</th>
+        <th class="num">€</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="check"><input type="checkbox" class="item-check" id="l1"></td><td>Huevos L BONPREU camperos</td><td class="num">5 × 12 ud</td><td>Desayunos, cenas CM y CD, tortitas, cocidos</td><td class="num">16,00</td></tr>
+      <tr><td class="check"><input type="checkbox" class="item-check" id="l2"></td><td>Leche entera BONPREU brick</td><td class="num">4 × 1 L</td><td>Desayunos, batidos, café</td><td class="num">3,84</td></tr>
+      <tr><td class="check"><input type="checkbox" class="item-check" id="l3"></td><td>Skyr Logismose natural <span class="tag-yago">Solo Yago</span></td><td class="num">2 × 480 g</td><td>Desayuno D, merienda M1</td><td class="num">5,78</td></tr>
+      <tr><td class="check"><input type="checkbox" class="item-check" id="l4"></td><td>Queso havarti ARLA Light (promo 2×50 %)</td><td class="num">2 × 175 g</td><td>Tortilla rellena, hamburguesa, sándwich</td><td class="num">5,18</td></tr>
+      <tr class="subtotal"><td colspan="4">Subtotal huevos + lácteos</td><td class="num">30,80 €</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- CEREALES Y PAN -->
+<section>
+  <h2>Cereales, pan y carbos <span class="count">5 productos · 6,96 €</span></h2>
+  <table>
+    <thead>
+      <tr>
+        <th class="check"></th>
+        <th>Producto</th>
+        <th class="num">Cantidad</th>
+        <th>Uso</th>
+        <th class="num">€</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="check"><input type="checkbox" class="item-check" id="c1"></td><td>Avena copos BONPREU <span class="tag-yago">Solo Yago</span></td><td class="num">1 kg (dura 3 sem)</td><td>Avena power, skyr bowl, M1, tortitas</td><td class="num">0,57</td></tr>
+      <tr><td class="check"><input type="checkbox" class="item-check" id="c2"></td><td>Arroz BONPREU vaporitzat</td><td class="num">1 kg</td><td>Comidas M, V, D · cena CJ</td><td class="num">1,55</td></tr>
+      <tr><td class="check"><input type="checkbox" class="item-check" id="c3"></td><td>Espaguetis BONPREU</td><td class="num">500 g</td><td>Boloñesa, albóndigas</td><td class="num">0,79</td></tr>
+      <tr><td class="check"><input type="checkbox" class="item-check" id="c4"></td><td>Panets rústics BONPREU</td><td class="num">2 × 320 g</td><td>Tostadas, hamburguesa, acompañar</td><td class="num">2,78</td></tr>
+      <tr><td class="check"><input type="checkbox" class="item-check" id="c5"></td><td>Pan molde Fogassa BONPREU</td><td class="num">500 g</td><td>Sándwich plancha, meriendas</td><td class="num">1,27</td></tr>
+      <tr class="subtotal"><td colspan="4">Subtotal cereales + pan</td><td class="num">6,96 €</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- TUBÉRCULOS Y FRUTA -->
+<section>
+  <h2>Tubérculos y fruta <span class="count">3 productos · 11,37 €</span></h2>
+  <table>
+    <thead>
+      <tr>
+        <th class="check"></th>
+        <th>Producto</th>
+        <th class="num">Cantidad</th>
+        <th>Uso</th>
+        <th class="num">€</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="check"><input type="checkbox" class="item-check" id="t1"></td><td>Patata bossa LA COLLITA</td><td class="num">4 kg (dura 1,5 sem)</td><td>Lomo, hamburguesa, cenas CL/CX/CD</td><td class="num">4,89</td></tr>
+      <tr><td class="check"><input type="checkbox" class="item-check" id="t2"></td><td>Plátanos LA COLLITA Canàries IGP</td><td class="num">1 kg (8 ud)</td><td>Desayunos C, B, E + meriendas + tortitas</td><td class="num">3,49</td></tr>
+      <tr><td class="check"><input type="checkbox" class="item-check" id="t3"></td><td>Manzanas LA COLLITA Golden</td><td class="num">1,5 kg (8 ud)</td><td>Meriendas + cena CM</td><td class="num">2,99</td></tr>
+      <tr class="subtotal"><td colspan="4">Subtotal tubérculos + fruta</td><td class="num">11,37 €</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- VERDURA Y SALSAS -->
+<section>
+  <h2>Verdura, salsas y edamame <span class="count">6 productos · 8,50 €</span></h2>
+  <table>
+    <thead>
+      <tr>
+        <th class="check"></th>
+        <th>Producto</th>
+        <th class="num">Cantidad</th>
+        <th>Uso</th>
+        <th class="num">€</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="check"><input type="checkbox" class="item-check" id="v1"></td><td>Verdures per al brou LA COLLITA safata</td><td class="num">700 g</td><td>Caldo de verdures (Sofía: cenas CM y CX)</td><td class="num">1,59</td></tr>
+      <tr><td class="check"><input type="checkbox" class="item-check" id="v2"></td><td>Tomate maduro LA COLLITA</td><td class="num">500 g</td><td>Tostadas, hamburguesa, ensalada CX</td><td class="num">2,50</td></tr>
+      <tr><td class="check"><input type="checkbox" class="item-check" id="v3"></td><td>Cebolla LA COLLITA seca malla</td><td class="num">1 kg (dura 3 sem)</td><td>Boloñesa, wok, hamburguesa</td><td class="num">1,49</td></tr>
+      <tr><td class="check"><input type="checkbox" class="item-check" id="v4"></td><td>Tomate frito BONPREU</td><td class="num">3 × 210 g</td><td>Boloñesa, albóndigas, comida M</td><td class="num">0,90</td></tr>
+      <tr><td class="check"><input type="checkbox" class="item-check" id="v5"></td><td>Salsa soja CAMILL 250 ml (dura 10 sem)</td><td class="num">prorrateado</td><td>Wok V</td><td class="num">0,17</td></tr>
+      <tr><td class="check"><input type="checkbox" class="item-check" id="v6"></td><td>Edamame SUSHI KING congelado</td><td class="num">400 g</td><td>Wok V, cena CL, merienda ME3 (Sofía)</td><td class="num">1,85</td></tr>
+      <tr class="subtotal"><td colspan="4">Subtotal verdura + salsas + edamame</td><td class="num">8,50 €</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- DESPENSA -->
+<section>
+  <h2>Despensa y suplementos <span class="count">6 productos · 7,29 €</span></h2>
+  <table>
+    <thead>
+      <tr>
+        <th class="check"></th>
+        <th>Producto</th>
+        <th class="num">Frecuencia</th>
+        <th>Uso</th>
+        <th class="num">€/sem</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="check"><input type="checkbox" class="item-check" id="d1"></td><td>AOVE BONPREU 1 L</td><td class="num">1 L / 4 sem</td><td>Plancha, aliño, fritura</td><td class="num">1,24</td></tr>
+      <tr><td class="check"><input type="checkbox" class="item-check" id="d2"></td><td>Crema cacahuete BONPREU 500 g <span class="tag-yago">Solo Yago</span></td><td class="num">1 tarro / 9 sem</td><td>Avena power, skyr bowl, batido M2</td><td class="num">0,31</td></tr>
+      <tr><td class="check"><input type="checkbox" class="item-check" id="d3"></td><td>Miel L'AVI LLUIS 490 g <span class="tag-yago">Solo Yago</span></td><td class="num">1 bote / 8 sem</td><td>Skyr bowl, tortitas, M1</td><td class="num">0,66</td></tr>
+      <tr><td class="check"><input type="checkbox" class="item-check" id="d4"></td><td>Cacao puro polvo</td><td class="num">1 bote / 4 meses</td><td>Leche con cacao</td><td class="num">0,38</td></tr>
+      <tr><td class="check"><input type="checkbox" class="item-check" id="d5"></td><td>Whey protein 1 kg <span class="tag-online">Online</span></td><td class="num">1 kg / 5 sem</td><td>Avena, batidos, skyr, ME1</td><td class="num">3,20</td></tr>
+      <tr><td class="check"><input type="checkbox" class="item-check" id="d6"></td><td>Creatina monohidrato 300 g <span class="tag-online">Online</span></td><td class="num">300 g / 4 sem</td><td>5 g/día cada uno</td><td class="num">1,50</td></tr>
+      <tr class="subtotal"><td colspan="4">Subtotal despensa + suplementos</td><td class="num">7,29 €</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- TOTAL -->
+<section>
+  <h2>Resumen total</h2>
+  <table>
+    <tbody>
+      <tr><td>Proteína animal</td><td class="num">46,13 €</td></tr>
+      <tr><td>Huevos y lácteos</td><td class="num">30,80 €</td></tr>
+      <tr><td>Cereales y pan</td><td class="num">6,96 €</td></tr>
+      <tr><td>Tubérculos y fruta</td><td class="num">11,37 €</td></tr>
+      <tr><td>Verdura, salsas y edamame</td><td class="num">8,50 €</td></tr>
+      <tr><td>Despensa y suplementos</td><td class="num">7,29 €</td></tr>
+      <tr class="subtotal"><td><strong>Total semanal (2 personas)</strong></td><td class="num"><strong>111,05 €</strong></td></tr>
+      <tr class="subtotal" style="background: var(--accent-2-soft); color: var(--accent-2);"><td><strong>A medias / persona</strong></td><td class="num"><strong>55,52 €</strong></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- TIPS -->
+<section>
+  <h2>Trucos para mantener el coste</h2>
+  <div class="tip-grid">
+    <div class="tip">
+      <div class="tip-title">Pollo entero, no pechuga</div>
+      <div class="tip-body">Pollo entero a 3,50 €/kg vs pechuga al vacío 7,99 €/kg. Domingo deshuesáis los 2 pollos: pechugas → comidas, muslos+contramuslos → cenas, carcasas → caldo.</div>
+    </div>
+    <div class="tip">
+      <div class="tip-title">Carne picada en bloque</div>
+      <div class="tip-body">1 bandeja 800 g + 1 de 250 g = 1.050 g. Cocináis el lote: media para boloñesa+albóndigas, media para hamburguesas+wok. Lo que sobre, congelar.</div>
+    </div>
+    <div class="tip">
+      <div class="tip-title">Whey y creatina online</div>
+      <div class="tip-body">En Bonpreu: 32 €/kg (Prozis). Online (MyProtein, Crown Sport, Prozis directo): 14-16 €/kg. Ahorro: 8 €/kg. Compra cada 5-6 sem.</div>
+    </div>
+    <div class="tip">
+      <div class="tip-title">Caldo de verdures en lote</div>
+      <div class="tip-body">Una safata La Collita 700 g (1,59 €) hervida en 1,5 L → 1,2 L de caldo. Congelar en raciones de 200 ml. Cubre 6 cenas de Sofía.</div>
+    </div>
+    <div class="tip">
+      <div class="tip-title">Promociones Arla 2×50 %</div>
+      <div class="tip-body">El queso havarti Arla está casi siempre en promo "2a unitat 50 %". 175 g + 175 g = 350 g por 5,18 € (en lugar de 6,90 €). Ahorro 25 %.</div>
+    </div>
+    <div class="tip">
+      <div class="tip-title">Plátanos La Collita Canàries</div>
+      <div class="tip-body">Bonpreu solo tiene Canarias IGP (3,49 €/kg). Si quieres bajar el coste, cambia a manzanas (1,99 €/kg) y deja plátanos solo para el batido pre-entreno.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Compra combinada · Yago &amp; Sofía · Mayo 2026</span>
+  <span>~111 €/sem · 55,52 €/persona</span>
+</footer>
+
+</div>
+
+<script>
+(function() {
+  const STORAGE_PREFIX = 'compra-2026-combinada-';
+  const checkboxes = document.querySelectorAll('.item-check');
+  const counter = document.getElementById('counter');
+  const fill = document.getElementById('progress-fill');
+  const resetBtn = document.getElementById('reset-btn');
+
+  function updateProgress() {
+    const total = checkboxes.length;
+    const checked = document.querySelectorAll('.item-check:checked').length;
+    counter.textContent = checked + ' / ' + total;
+    fill.style.width = total ? (checked / total * 100) + '%' : '0%';
+  }
+
+  function applyState(cb, isChecked) {
+    const row = cb.closest('tr');
+    if (row) row.classList.toggle('checked', isChecked);
+  }
+
+  checkboxes.forEach(cb => {
+    const saved = localStorage.getItem(STORAGE_PREFIX + cb.id);
+    if (saved === '1') {
+      cb.checked = true;
+      applyState(cb, true);
+    }
+    cb.addEventListener('change', () => {
+      applyState(cb, cb.checked);
+      if (cb.checked) {
+        localStorage.setItem(STORAGE_PREFIX + cb.id, '1');
+      } else {
+        localStorage.removeItem(STORAGE_PREFIX + cb.id);
+      }
+      updateProgress();
+    });
+  });
+
+  document.querySelectorAll('tbody tr').forEach(tr => {
+    if (tr.classList.contains('subtotal')) return;
+    const cb = tr.querySelector('.item-check');
+    if (!cb) return;
+    tr.addEventListener('click', (e) => {
+      if (e.target === cb) return;
+      if (e.target.tagName === 'A') return;
+      cb.checked = !cb.checked;
+      cb.dispatchEvent(new Event('change'));
+    });
+    tr.style.cursor = 'pointer';
+  });
+
+  resetBtn.addEventListener('click', () => {
+    if (!confirm('¿Reiniciar la lista? Todos los productos quedarán desmarcados.')) return;
+    checkboxes.forEach(cb => {
+      cb.checked = false;
+      applyState(cb, false);
+      localStorage.removeItem(STORAGE_PREFIX + cb.id);
+    });
+    updateProgress();
+  });
+
+  updateProgress();
+})();
+</script>
+
+</body>
+</html>
